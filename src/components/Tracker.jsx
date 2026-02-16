@@ -253,8 +253,8 @@ const Tracker = () => {
                                     placeholder="Optional"
                                 />
                             </div>
-                            <button type="submit" className="bg-primary hover:bg-blue-600 text-white font-bold py-2 px-4 rounded flex items-center justify-center gap-2">
-                                <Save size={18} /> Log
+                            <button type="submit" className="w-full bg-primary hover:bg-blue-600 text-white font-bold py-2 px-4 rounded flex items-center justify-center gap-2 cursor-pointer active:scale-95 transition-transform md:mt-0 mt-2">
+                                <Save size={18} /> Log Request
                             </button>
                         </form>
                     </div>

@@ -17,8 +17,10 @@
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
+  padding: 0;
+  width: 100%;
   min-height: 100vh;
+  background-color: #111827;
+  /* Match theme dark bg */
+  color: rgba(255, 255, 255, 0.87);
 }

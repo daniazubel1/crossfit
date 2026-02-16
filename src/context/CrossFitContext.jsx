@@ -24,17 +24,24 @@ export const CrossFitProvider = ({ children }) => {
         setState(prev => ({ ...prev, profile: { ...prev.profile, ...profileData } }));
     };
 
+    const generateId = () => {
+        if (window.crypto && window.crypto.randomUUID) {
+            return window.crypto.randomUUID();
+        }
+        return Date.now().toString(36) + Math.random().toString(36).substring(2);
+    };
+
     const addHistoryEntry = (entry) => {
         const newEntry = {
             ...entry,
-            id: crypto.randomUUID(),
+            id: generateId(),
             date: entry.date || new Date().toISOString().split('T')[0]
         };
         setState(prev => ({ ...prev, history: [newEntry, ...prev.history] }));
     };
 
     const addCustomExercise = (exercise) => {
-        const newExercise = { ...exercise, id: crypto.randomUUID() };
+        const newExercise = { ...exercise, id: generateId() };
         setState(prev => ({ ...prev, customExercises: [...prev.customExercises, newExercise] }));
     };
 
