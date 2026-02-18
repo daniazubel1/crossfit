@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useCrossFit } from '../context/CrossFitContext';
 import { STRENGTH_STANDARDS, SKILL_PROGRESSION } from '../data/standards';
-import { Plus, Save, History, Trophy, Trash2, Dumbbell, Target, BookOpen } from 'lucide-react';
+import { Plus, Save, History, Trophy, Trash2, Dumbbell, Target, BookOpen, Youtube } from 'lucide-react';
 
 const Tracker = () => {
     const { state, addHistoryEntry, deleteHistoryEntry, addCustomExercise, getExerciseHistory, getPersonalBest } = useCrossFit();
@@ -26,8 +26,10 @@ const Tracker = () => {
             type: 'strength',
             muscles: data.muscles,
             description: data.description,
-            standards: data.standards
+            standards: data.standards,
+            videoUrl: data.videoUrl
         }));
+
         // We could add skills here too if we want to track them by reps/time
         return strength;
     }, []);
@@ -158,6 +160,16 @@ const Tracker = () => {
                                                         </span>
                                                     ))}
                                                 </div>
+                                                {exData.videoUrl && (
+                                                    <a
+                                                        href={exData.videoUrl}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="inline-flex items-center gap-2 mt-3 text-xs font-bold text-red-500 hover:text-red-400 bg-red-500/10 px-3 py-1.5 rounded transition-colors"
+                                                    >
+                                                        <Youtube size={16} /> Watch Tutorial
+                                                    </a>
+                                                )}
                                             </div>
                                         </div>
 
@@ -287,7 +299,7 @@ const Tracker = () => {
                                                         deleteHistoryEntry(entry.id);
                                                     }
                                                 }}
-                                                className="text-gray-500 hover:text-red-500 opacity-0 group-hover:opacity-100 transition"
+                                                className="text-gray-500 hover:text-red-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition"
                                                 title="Delete Log"
                                             >
                                                 <Trash2 size={16} />

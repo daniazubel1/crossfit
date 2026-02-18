@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Dumbbell, User, LayoutDashboard, TrendingUp } from 'lucide-react';
+import InstallPrompt from './InstallPrompt';
 
 const Layout = ({ children }) => {
     const location = useLocation();
@@ -34,6 +35,7 @@ const Layout = ({ children }) => {
             <main className="container mx-auto p-4 flex-grow">
                 {children}
             </main>
+            <InstallPrompt />
         </div>
     );
 };
