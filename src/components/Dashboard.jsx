@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useCrossFit } from '../context/CrossFitContext';
 import { getRecommendations } from '../utils/feedback';
 import { Link } from 'react-router-dom';
-import { Activity, TrendingUp, Trophy, ArrowLeft, Calendar, Dumbbell } from 'lucide-react';
+import { Activity, TrendingUp, Trophy, ArrowLeft, Calendar, Dumbbell, Flame } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
 
 const Dashboard = () => {
@@ -176,7 +176,7 @@ const Dashboard = () => {
             </div>
 
             {/* Clickable Stats Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div
                     onClick={() => setViewMode('history')}
                     className="bg-gray-800 p-6 rounded-lg shadow flex items-center gap-4 cursor-pointer hover:bg-gray-750 transition border border-transparent hover:border-gray-600"
@@ -203,6 +203,18 @@ const Dashboard = () => {
                         <p className="text-xs text-primary mt-1">Tap for details</p>
                     </div>
                 </div>
+                <Link to="/wod"
+                    className="bg-gray-800 p-6 rounded-lg shadow flex items-center gap-4 cursor-pointer hover:bg-gray-750 transition border border-transparent hover:border-gray-600 block"
+                >
+                    <div className="bg-gray-700 p-3 rounded-full text-orange-500">
+                        <Flame />
+                    </div>
+                    <div>
+                        <p className="text-2xl font-bold text-white">{state.wods?.length || 0}</p>
+                        <p className="text-sm text-gray-400">WODs Completed</p>
+                        <p className="text-xs text-primary mt-1">Tap to log more</p>
+                    </div>
+                </Link>
             </div>
 
             {/* Achievements & Charts Grid */}

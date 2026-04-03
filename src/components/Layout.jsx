@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Dumbbell, User, LayoutDashboard, TrendingUp } from 'lucide-react';
+import { Dumbbell, User, LayoutDashboard, TrendingUp, Flame, Settings } from 'lucide-react';
 import InstallPrompt from './InstallPrompt';
 
 const Layout = ({ children }) => {
@@ -23,11 +23,19 @@ const Layout = ({ children }) => {
                         </Link>
                         <Link to="/tracker" className={`flex flex-col items-center text-xs ${isActive('/tracker')}`}>
                             <TrendingUp className="w-5 h-5 mb-1" />
-                            Tracker
+                            Strength
+                        </Link>
+                        <Link to="/wod" className={`flex flex-col items-center text-xs ${isActive('/wod')}`}>
+                            <Flame className="w-5 h-5 mb-1" />
+                            WODs
                         </Link>
                         <Link to="/profile" className={`flex flex-col items-center text-xs ${isActive('/profile')}`}>
                             <User className="w-5 h-5 mb-1" />
                             Profile
+                        </Link>
+                        <Link to="/settings" className={`flex flex-col items-center text-xs ${isActive('/settings')}`}>
+                            <Settings className="w-5 h-5 mb-1" />
+                            Settings
                         </Link>
                     </div>
                 </div>

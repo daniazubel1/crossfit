@@ -5,6 +5,8 @@ import Layout from './components/Layout';
 import ProfileForm from './components/ProfileForm';
 import Tracker from './components/Tracker';
 import Dashboard from './components/Dashboard';
+import WodTracker from './components/WodTracker';
+import Settings from './components/Settings';
 
 function App() {
   return (
@@ -15,6 +17,8 @@ function App() {
             <Route path="/" element={<DashboardWrapper />} />
             <Route path="/profile" element={<ProfileForm />} />
             <Route path="/tracker" element={<Tracker />} />
+            <Route path="/wod" element={<WodTracker />} />
+            <Route path="/settings" element={<Settings />} />
           </Routes>
         </Layout>
       </Router>

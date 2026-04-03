@@ -5,9 +5,11 @@ const CrossFitContext = createContext();
 const STORAGE_KEY = 'crossfit_tracker_data';
 
 const DEFAULT_STATE = {
+    apiKey: '',
     profile: { height: '', weight: '', age: '', gender: 'male' },
     history: [], // Array of { id, exerciseId, date, weight, notes }
-    customExercises: [] // Array of { id, name, type }
+    customExercises: [], // Array of { id, name, type }
+    wods: [] // Array of { id, date, title, warmup, strength, metcon, notes }
 };
 
 export const CrossFitProvider = ({ children }) => {
@@ -22,6 +24,10 @@ export const CrossFitProvider = ({ children }) => {
 
     const updateProfile = (profileData) => {
         setState(prev => ({ ...prev, profile: { ...prev.profile, ...profileData } }));
+    };
+
+    const updateApiKey = (key) => {
+        setState(prev => ({ ...prev, apiKey: key }));
     };
 
     const generateId = () => {
@@ -45,6 +51,15 @@ export const CrossFitProvider = ({ children }) => {
         setState(prev => ({ ...prev, customExercises: [...prev.customExercises, newExercise] }));
     };
 
+    const addWod = (wod) => {
+        const newWod = {
+            ...wod,
+            id: generateId(),
+            date: wod.date || new Date().toISOString().split('T')[0]
+        };
+        setState(prev => ({ ...prev, wods: [newWod, ...(prev.wods || [])] }));
+    };
+
     const getExerciseHistory = (exerciseId) => {
         return state.history.filter(h => h.exerciseId === exerciseId).sort((a, b) => new Date(b.date) - new Date(a.date));
     };
@@ -62,15 +77,25 @@ export const CrossFitProvider = ({ children }) => {
         }));
     };
 
+    const deleteWod = (id) => {
+        setState(prev => ({
+            ...prev,
+            wods: (prev.wods || []).filter(w => w.id !== id)
+        }));
+    };
+
     return (
         <CrossFitContext.Provider value={{
             state,
             updateProfile,
+            updateApiKey,
             addHistoryEntry,
             deleteHistoryEntry,
             addCustomExercise,
             getExerciseHistory,
-            getPersonalBest
+            getPersonalBest,
+            addWod,
+            deleteWod
         }}>
             {children}
         </CrossFitContext.Provider>
